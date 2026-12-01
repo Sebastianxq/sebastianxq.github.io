@@ -1,2 +1,2 @@
 # Sebastianxq.github.io
-Test Website, probably gonna be used for OverTheWire and other CTF/CyberSec tutorialsa and etc
+Portfolio Website, now serving as both a professional webpage. May in the future include some sort of blog functionality. 
