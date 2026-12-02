@@ -354,21 +354,10 @@ a:focus-visible {
   margin: .65rem 0 0;
 }
 
-.portrait-placeholder {
-  display: grid;
-  place-items: center;
+.profile-portrait {
   width: 122px;
-  height: 145px;
   margin: 0 auto;
   border: 2px solid var(--pink);
-  color: var(--muted);
-  background:
-    linear-gradient(90deg, transparent 49%, rgba(86, 236, 255, .2) 49% 51%, transparent 51%),
-    linear-gradient(transparent 49%, rgba(86, 236, 255, .2) 49% 51%, transparent 51%),
-    #050613;
-  background-size: 22px 22px;
-  font: .72rem/1.4 "Courier New", Courier, monospace;
-  text-transform: uppercase;
 }
 
 .small-copy {
@@ -716,8 +705,18 @@ a:focus-visible {
 .counter {
   display: flex;
   justify-content: center;
+  flex-wrap: wrap;
   gap: 1px;
   margin: 0 0 .55rem;
+}
+
+.counter-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .counter span {
