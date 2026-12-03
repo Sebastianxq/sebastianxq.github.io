@@ -265,10 +265,10 @@
 
         <section class="window side-window counter-window">
           <div class="window-bar green-bar">
-            <span class="window-title">hits</span>
+            <span class="window-title">visitors</span>
           </div>
           <div class="window-body">
-            <output class="counter" id="hit-counter" data-endpoint="https://neon-save-point-hits.sebastianq1290.workers.dev/hit" aria-label="Homepage hit count">
+            <output class="counter" id="visitor-counter" data-endpoint="https://neon-save-point-hits.sebastianq1290.workers.dev/visitors" aria-label="Unique browser count">
               <span aria-hidden="true">–</span><span aria-hidden="true">–</span><span aria-hidden="true">–</span><span aria-hidden="true">–</span><span aria-hidden="true">–</span><span aria-hidden="true">–</span>
               <strong class="counter-label">Count unavailable</strong>
             </output>
@@ -282,7 +282,7 @@
           <div class="window-body">
             <output class="counter" aria-label="Total uncompressed site size">
               <small>Webpage Size</small>
-              <span>609,416 B</span>
+              <span>609,685 B</span>
             </output>
           </div>
         </section>
@@ -318,15 +318,24 @@
     };
 
     (() => {
-      const counter = document.querySelector("#hit-counter");
+      const counter = document.querySelector("#visitor-counter");
       const endpoint = counter.dataset.endpoint;
       if (!endpoint || location.protocol !== "https:") return;
 
-      fetch(endpoint, { method: "POST", credentials: "omit" })
+      const key = "counted-visit";
+      let method = "GET";
+      try {
+        if (!localStorage.getItem(key)) method = "POST";
+      } catch {}
+
+      fetch(endpoint, { method, credentials: "omit" })
         .then((response) => response.ok ? response.json() : null)
         .then((result) => {
           const count = result?.count;
           if (!Number.isSafeInteger(count) || count < 0) return;
+          if (method === "POST") {
+            try { localStorage.setItem(key, "1"); } catch {}
+          }
 
           const digits = Array.from(String(count).padStart(6, "0"), (digit) => {
             const tile = document.createElement("span");
@@ -335,7 +344,7 @@
             return tile;
           });
           const label = counter.querySelector(".counter-label");
-          label.textContent = `${count.toLocaleString()} homepage hits`;
+          label.textContent = `${count.toLocaleString()} unique browsers`;
           counter.replaceChildren(...digits, label);
         })
         .catch(() => {});
