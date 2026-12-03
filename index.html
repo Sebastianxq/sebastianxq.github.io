@@ -166,6 +166,9 @@
             <h2>Notebook</h2>
             <ol class="log-list">
               <li>
+                <time datetime="2026-12-02">December 3rd, 2026</time>
+                <p>Swapped out some stuff, added Cyber Easter Egg.</p>
+
                 <time datetime="2026-12-02">December 2nd, 2026</time>
                 <p>Added Shinji, overengineered a visitor counter. Lazily put a site size.</p>
 
@@ -245,9 +248,9 @@
             <span class="window-title">current status</span>
           </div>
           <dl class="status-list window-body">
-            <div><dt>Working on</dt><dd>Gears 3 Socialite ACE</dd></div>
+            <div><dt>Working on</dt><dd>Gears 3 Socialite ACE, OSCP Training</dd></div>
             <div><dt>Playing</dt><dd>Spider-Man Shattered Dimensions</dd></div>
-            <div><dt>Listening to</dt><dd>New Wave</dd></div>
+            <div><dt>Recommended Album</dt><dd>Morrisey - You Are the Quarry</dd></div>
           </dl>
         </section>
 
@@ -279,7 +282,7 @@
           <div class="window-body">
             <output class="counter" aria-label="Total uncompressed site size">
               <small>Webpage Size</small>
-              <span>608,838 B</span>
+              <span>609,416 B</span>
             </output>
           </div>
         </section>
@@ -305,6 +308,15 @@
     </footer>
   </div>
   <script>
+    window.helloFriend = () => {
+      const bytes = [
+        32, 30, 249, 209, 224, 156, 109, 119, 42, 14, 19, 175, 209, 173, 162, 67,
+        13, 107, 0, 227, 196, 158, 169, 157, 97, 65, 46, 9, 169, 195, 171, 148,
+        221, 126, 89, 33, 30, 232, 139, 189, 138, 91
+      ];
+      return bytes.reduce((text, byte, i) => String.fromCharCode(byte ^ ((93 + 29 * i) & 255)) + text, "");
+    };
+
     (() => {
       const counter = document.querySelector("#hit-counter");
       const endpoint = counter.dataset.endpoint;
