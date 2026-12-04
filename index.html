@@ -8,6 +8,7 @@
   <title>Sebastian Quinones</title>
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-ruiner.png">
   <link rel="stylesheet" href="styles.css">
+  <link rel="preload" as="image" href="assets/neon-skyline.gif" fetchpriority="high" media="(max-width: 680px)">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to the portfolio</a>
@@ -66,18 +67,18 @@
             <span class="window-title">site buttons</span>
           </div>
           <div class="button-wall" aria-label="Retro website badges">
-            <img src="assets/button-eyes.gif" width="88" height="31" alt="Best viewed with eyes">
-            <img src="assets/button-notepad.gif" width="88" height="31" alt="Made with Microsoft Notepad">
-            <img src="assets/button-html.gif" width="88" height="31" alt="W3C HTML 4.01">
-            <img src="assets/button-hand-coded.gif" width="88" height="31" alt="Completely hand-coded">
-            <img src="assets/button-no-webp.gif" width="88" height="31" alt="No WebP">
-            <img src="assets/button-classic-gaming.gif" width="88" height="31" alt="Animated ClassicGaming Pac-Man button">
-            <img src="assets/button-email.gif" width="88" height="31" alt="Questions or comments">
-            <img src="assets/button-windows.gif" width="88" height="31" alt="Made with Windows">
-            <img src="assets/button-computer.gif" width="88" height="31" alt="I like computer">
-            <img src="assets/button-html-green.gif" width="88" height="31" alt="Animated HTML button">
-            <img src="assets/button-minesweeper.gif" width="88" height="31" alt="Minesweeper">
-            <img src="assets/button-geocities.gif" width="88" height="31" alt="Free homepage at GeoCities">
+            <img src="assets/button-eyes.gif" width="88" height="31" loading="lazy" fetchpriority="low" alt="Best viewed with eyes">
+            <img src="assets/button-notepad.gif" width="88" height="31" loading="lazy" fetchpriority="low" alt="Made with Microsoft Notepad">
+            <img src="assets/button-html.gif" width="88" height="31" loading="lazy" fetchpriority="low" alt="W3C HTML 4.01">
+            <img src="assets/button-hand-coded.gif" width="88" height="31" loading="lazy" fetchpriority="low" alt="Completely hand-coded">
+            <img src="assets/button-no-webp.gif" width="88" height="31" loading="lazy" fetchpriority="low" alt="No WebP">
+            <img src="assets/button-classic-gaming.gif" width="88" height="31" loading="lazy" fetchpriority="low" alt="Animated ClassicGaming Pac-Man button">
+            <img src="assets/button-email.gif" width="88" height="31" loading="lazy" fetchpriority="low" alt="Questions or comments">
+            <img src="assets/button-windows.gif" width="88" height="31" loading="lazy" fetchpriority="low" alt="Made with Windows">
+            <img src="assets/button-computer.gif" width="88" height="31" loading="lazy" fetchpriority="low" alt="I like computer">
+            <img src="assets/button-html-green.gif" width="88" height="31" loading="lazy" fetchpriority="low" alt="Animated HTML button">
+            <img src="assets/button-minesweeper.gif" width="88" height="31" loading="lazy" fetchpriority="low" alt="Minesweeper">
+            <img src="assets/button-geocities.gif" width="88" height="31" loading="lazy" fetchpriority="low" alt="Free homepage at GeoCities">
           </div>
         </section>
       </aside>
@@ -282,7 +283,7 @@
           <div class="window-body">
             <output class="counter" aria-label="Total uncompressed site size">
               <small>Webpage Size</small>
-              <span>609,685 B</span>
+              <span>610,579 B</span>
             </output>
           </div>
         </section>
@@ -351,48 +352,63 @@
     })();
 
     (() => {
-      if (!matchMedia("(any-pointer: fine)").matches) return;
+      if (!matchMedia("(any-pointer: fine) and (prefers-reduced-motion: no-preference)").matches) return;
 
-      const trailLength = 8;
-      const trail = Array.from({ length: trailLength }, () => {
-        const mark = document.createElement("span");
-        mark.className = "cursor-trail";
-        mark.hidden = true;
-        mark.setAttribute("aria-hidden", "true");
-        document.body.append(mark);
-        return mark;
-      });
-      const points = Array.from({ length: trailLength }, () => ({ x: -1000, y: -1000 }));
+      const points = Array(8).fill(null);
       const interactive = "a, button, input, textarea, select, [role='button']";
-      let overLink = false;
+      let trail;
+      let newestPoint = null;
+      let frameId = 0;
+      let lastDraw = -Infinity;
 
-      addEventListener("mousemove", (event) => {
-        points[0].x = event.pageX + 12;
-        points[0].y = event.pageY + 12;
-        overLink = event.target instanceof Element && Boolean(event.target.closest(interactive));
-        trail.forEach((mark) => { mark.hidden = false; });
-      }, { passive: true });
+      function drawTrail(now) {
+        frameId = 0;
+        if (now - lastDraw >= 30) {
+          lastDraw = now;
+          points.pop();
+          points.unshift(newestPoint);
+          newestPoint = null;
 
-      document.documentElement.addEventListener("mouseleave", () => {
-        trail.forEach((mark) => { mark.hidden = true; });
-      });
+          trail.forEach((mark, index) => {
+            const point = points[index];
+            mark.hidden = !point;
+            if (!point) return;
+            mark.classList.toggle("is-link", point.overLink);
+            mark.style.transform = `translate3d(${point.x}px, ${point.y}px, 0)`;
+          });
+        }
+        if (newestPoint || points.some(Boolean)) frameId = requestAnimationFrame(drawTrail);
+      }
 
-      const drawTrail = () => {
-        trail.forEach((mark, index) => {
-          mark.classList.toggle("is-link", overLink);
-          mark.style.left = `${points[index].x}px`;
-          mark.style.top = `${points[index].y}px`;
+      function clearTrail() {
+        cancelAnimationFrame(frameId);
+        frameId = 0;
+        newestPoint = null;
+        points.fill(null);
+        trail?.forEach((mark) => { mark.hidden = true; });
+      }
+
+      addEventListener("pointermove", (event) => {
+        if (event.pointerType !== "mouse") return;
+        trail ??= points.map(() => {
+          const mark = document.createElement("span");
+          mark.className = "cursor-trail";
+          mark.hidden = true;
+          mark.setAttribute("aria-hidden", "true");
+          document.body.append(mark);
+          return mark;
         });
 
-        for (let index = trailLength - 1; index > 0; index -= 1) {
-          points[index].x = points[index - 1].x;
-          points[index].y = points[index - 1].y;
-        }
+        newestPoint = {
+          x: event.clientX,
+          y: event.clientY,
+          overLink: event.target instanceof Element && Boolean(event.target.closest(interactive))
+        };
+        if (!frameId) frameId = requestAnimationFrame(drawTrail);
+      }, { passive: true });
 
-        setTimeout(drawTrail, 30);
-      };
-
-      drawTrail();
+      document.documentElement.addEventListener("pointerleave", clearTrail);
+      addEventListener("blur", clearTrail);
     })();
   </script>
 </body>

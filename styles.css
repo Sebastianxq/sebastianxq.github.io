@@ -55,18 +55,16 @@ a * {
 }
 
 .cursor-trail {
-  position: absolute;
+  position: fixed;
   z-index: 9999;
-  top: -1000px;
-  left: -1000px;
+  top: 0;
+  left: 0;
   width: 32px;
   height: 32px;
   background: url("assets/cursor-normal.gif") no-repeat;
   background-size: cover;
   pointer-events: none;
   image-rendering: pixelated;
-  transform: translate(-12px, -12px);
-  will-change: top, left;
 }
 
 .cursor-trail.is-link {
