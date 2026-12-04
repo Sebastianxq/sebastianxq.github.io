@@ -333,7 +333,8 @@ a:focus-visible {
 }
 
 .side-column,
-.main-column {
+.main-column,
+.mood-stack {
   display: flex;
   min-width: 0;
   flex-direction: column;
@@ -542,6 +543,17 @@ a:focus-visible {
 .link-sprite img {
   max-height: 66px;
   width: auto;
+  image-rendering: pixelated;
+}
+
+.notebook-body {
+  display: flow-root;
+}
+
+.notebook-sprite {
+  float: right;
+  width: clamp(3.5rem, 22%, 6rem);
+  margin: 0 0 .45rem .85rem;
   image-rendering: pixelated;
 }
 
