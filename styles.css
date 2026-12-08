@@ -762,6 +762,11 @@ a:focus-visible {
   margin: .25rem 0;
 }
 
+.footer-sprite {
+  margin: 0 auto;
+  image-rendering: pixelated;
+}
+
 .construction-link {
   display: block;
   width: min(574px, 100%);
