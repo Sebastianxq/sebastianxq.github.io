@@ -625,23 +625,49 @@ a:focus-visible {
 }
 
 .player-line {
-  height: 6px;
-  margin: .7rem 0;
-  border: 1px solid #777;
-  background: #02020a;
-}
-
-.player-line span {
   display: block;
-  width: 62%;
-  height: 100%;
-  background: var(--green);
+  width: 100%;
+  margin: .55rem 0;
+  accent-color: var(--green);
 }
 
 .player-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
   color: var(--cyan);
   font: .8rem/1.4 "Courier New", Courier, monospace;
-  letter-spacing: .15em;
+}
+
+.player-controls button {
+  min-width: 2rem;
+  min-height: 1.75rem;
+  padding: .2rem .3rem;
+  color: inherit;
+  background: var(--panel-soft);
+  border: 2px outset var(--purple);
+  font: inherit;
+}
+
+.player-controls button:active {
+  border-style: inset;
+}
+
+.player-controls button:disabled {
+  opacity: .5;
+}
+
+.player-controls button:focus-visible,
+.player-line:focus-visible {
+  outline: 2px solid var(--yellow);
+  outline-offset: 2px;
+}
+
+.now-playing .player-status {
+  margin: 0;
+  color: var(--muted);
+  font-size: .8rem;
 }
 
 .status-list {
