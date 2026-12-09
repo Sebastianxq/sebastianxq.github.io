@@ -124,7 +124,7 @@
           </div>
         </section>
 
-        <img class="about-wave-divider" src="assets/about-wave-divider-clean.gif" width="610" height="20" loading="lazy" alt="Animated pink pixel waveform divider">
+        <img class="wide-gif-divider" src="assets/misato-website-divider.gif" width="468" height="60" loading="lazy" fetchpriority="low" alt="The S Bot 9000's Website, with Misato Katsuragi on the right">
 
         <section class="window content-window" id="about">
           <div class="window-bar blue-bar">
@@ -171,6 +171,9 @@
             <h2>Notebook</h2>
             <ol class="log-list">
               <li>
+                <time datetime="2026-12-09">December 9th, 2026</time>
+                <p>Added the best hub world track for ambiance. Media player now functional!!</p>
+
                 <time datetime="2026-12-02">December 3rd, 2026</time>
                 <p>Swapped out some stuff, added Cyber Easter Egg.</p>
 
@@ -181,6 +184,21 @@
                 <p>Started the first version of this home page.</p>
               </li>
             </ol>
+          </div>
+        </section>
+
+        <img class="wide-gif-divider" src="assets/about-wave-divider-clean.gif" width="610" height="20" loading="lazy" alt="Animated pink pixel waveform divider">
+
+        <section class="window content-window" id="about-website" aria-labelledby="about-website-title">
+          <div class="window-bar blue-bar">
+            <span class="window-title" id="about-website-title">About Website.ascii</span>
+            <a href="#top" class="top-link">Top</a>
+          </div>
+          <div class="window-body prose about-website-body">
+            <img class="about-website-sprite" src="assets/asuka-website.gif" width="200" height="150" loading="lazy" fetchpriority="low" alt="Animated Asuka from Neon Genesis Evangelion">
+            <p>I've developed this website mostly on a feature by feature basis. For this pet project: I did not feel the need to determine a set of requirements/functionality ahead of time; for me the creativity comes from pondering on the site or getting inspired by some of the other websites so this is a sort of "unknown unknowns" scenario when it comes to how I design it. The only thing I knew for certain is that I wanted to make it load fast and be extremely portable. As such: many of the gifs are compressed slightly for the purpose of optimization.The same for the tracks available in the media player.</p>
+            <p>One thing I would also like to note is the size information on the right side: this website takes advantage of lazy loading where the bulk of the data (gifs) is only loaded when needed. The same is done with the music tracks: they only load onto your computer when you select play.</p>
+            <p>In the future I intend to do the following: make auto-swapped holiday versions of the webpage, perhaps slice up the entire UI and make additional pages, and uhhh sure why not: an agentic chatbot assistant for navigating the webpage (this one is mostly a joke; funny right?)</p>
           </div>
         </section>
 
@@ -234,22 +252,32 @@
       </main>
 
       <aside class="side-column" aria-label="Site status and interests">
-        <section class="window side-window">
+        <section class="window side-window" aria-labelledby="media-player-title">
           <div class="window-bar pink-bar">
-            <span class="window-title">now playing</span>
+            <span class="window-title" id="media-player-title">now playing</span>
           </div>
           <div class="window-body now-playing">
-            <span class="disc" aria-hidden="true"></span>
-            <p><strong>Majula</strong><br><small>Dark Souls II<br>Track 01 of 01</small></p>
-            <audio id="soundtrack" preload="none" data-src="assets/soundtrack/majula.webm"></audio>
-            <input class="player-line" id="player-seek" type="range" min="0" step="1" value="0" aria-label="Seek within Majula" disabled>
-            <div class="player-controls">
-              <button id="player-toggle" type="button" aria-label="Play" disabled>▶</button>
-              <button id="player-stop" type="button" aria-label="Stop" disabled>■</button>
-              <span><span id="player-elapsed">0:00</span> / <span id="player-duration">3:16</span></span>
+            <div class="media-player">
+              <div class="player-display">
+                <span class="player-disc" aria-hidden="true"></span>
+                <div class="player-track">
+                  <strong>Majula</strong>
+                  <small>Dark Souls II</small>
+                  <small class="player-count">Track 01 of 01</small>
+                </div>
+              </div>
+              <audio id="soundtrack" preload="none" data-src="assets/soundtrack/majula.webm"></audio>
+              <input class="player-line" id="player-seek" type="range" min="0" step="1" value="0" aria-label="Seek within Majula" disabled>
+              <div class="player-transport">
+                <div class="player-controls">
+                  <button id="player-toggle" type="button" aria-label="Play" disabled>▶</button>
+                  <button id="player-stop" type="button" aria-label="Stop" disabled>■</button>
+                </div>
+                <span class="player-time"><span id="player-elapsed">0:00</span>/<span id="player-duration">3:16</span></span>
+              </div>
+              <p class="player-status" id="player-status" role="status"></p>
+              <noscript><small>Enable JavaScript to play Majula.</small></noscript>
             </div>
-            <p class="player-status" id="player-status" role="status"></p>
-            <noscript><small>Enable JavaScript to play Majula.</small></noscript>
           </div>
         </section>
 
@@ -297,7 +325,11 @@
           <div class="window-body">
             <output class="counter" aria-label="Total uncompressed site size">
               <small>Webpage Size</small>
-              <span>2,157,703 B</span>
+              <span>2,289.8 KB</span>
+            </output>
+            <output class="counter" aria-label="Estimated first-visit transfer with an empty cache">
+              <small>First Visit (Est.)</small>
+              <span>450–680 KB</span>
             </output>
           </div>
         </section>
@@ -317,7 +349,7 @@
           <p>Built with plain HTML, CSS, and JavaScript.</p>
           <p class="gif-sources">Music: <a href="https://gamemusic.bn-ent.net/release/897/" target="_blank" rel="noreferrer">Majula by Motoi Sakuraba</a>.</p>
           <p class="gif-sources">GIF sources: <a href="https://web.archive.org/web/20090901182327/http://geocities.com/animeintegrity2/tenchi/index.html" target="_blank" rel="noreferrer">Tenchi Muyo!</a>, <a href="https://web.archive.org/web/20090831011159/http://geocities.com/brkenshin/Gifs_animados.htm" target="_blank" rel="noreferrer">Slayers</a>, <a href="https://web.archive.org/web/20020327035124/http://geocities.com:80/christopher_leonhart/utani.gif" target="_blank" rel="noreferrer">Utena</a>, and <a href="https://web.archive.org/web/20091027045241/http://de.geocities.com/sandra_koch2002/Image/animated_gifs/lain.gif" target="_blank" rel="noreferrer">Lain</a>.</p>
-          <p class="gif-sources">New graphics: <a href="https://blob.gifcities.org/gifcities/55VPDR54TJDCRH7DMFEPLI5EUAQKLDIF.gif" target="_blank" rel="noreferrer">video-game download window</a>, <a href="https://blob.gifcities.org/gifcities/IP5WRPTA46L63MMHMRJZG4HMJ3JK5VMB.gif" target="_blank" rel="noreferrer">computer-rage cartoon</a>, <a href="https://tenor.com/view/bonk-gif-6795175285593626840" target="_blank" rel="noreferrer">bonk reaction</a>, <a href="https://blob.gifcities.org/gifcities/UFVRI2CUJ5ZQVSTQJ2UJYYRV6U5HC7CL.gif" target="_blank" rel="noreferrer">pink waveform divider</a>, <a href="https://blob.gifcities.org/gifcities/5ADG7UWMRI37PKUBU3NLGUYOZR4UTIKA.gif" target="_blank" rel="noreferrer">I worry about you strip</a>, and <a href="https://blob.gifcities.org/gifcities/2QDKF6QZFFIFUDQDOIEIVDUN3CFDPD4L.gif" target="_blank" rel="noreferrer">breathe strip</a>.</p>
+          <p class="gif-sources">New graphics: <a href="https://web.archive.org/web/20020227033341if_/http://geocities.com:80/evaclips1/AsukaGif11.gif" target="_blank" rel="noreferrer">Asuka animation</a>, <a href="https://blob.gifcities.org/gifcities/55VPDR54TJDCRH7DMFEPLI5EUAQKLDIF.gif" target="_blank" rel="noreferrer">video-game download window</a>, <a href="https://blob.gifcities.org/gifcities/IP5WRPTA46L63MMHMRJZG4HMJ3JK5VMB.gif" target="_blank" rel="noreferrer">computer-rage cartoon</a>, <a href="https://tenor.com/view/bonk-gif-6795175285593626840" target="_blank" rel="noreferrer">bonk reaction</a>, <a href="https://blob.gifcities.org/gifcities/UFVRI2CUJ5ZQVSTQJ2UJYYRV6U5HC7CL.gif" target="_blank" rel="noreferrer">pink waveform divider</a>, <a href="https://blob.gifcities.org/gifcities/5ADG7UWMRI37PKUBU3NLGUYOZR4UTIKA.gif" target="_blank" rel="noreferrer">I worry about you strip</a>, and <a href="https://blob.gifcities.org/gifcities/2QDKF6QZFFIFUDQDOIEIVDUN3CFDPD4L.gif" target="_blank" rel="noreferrer">breathe strip</a>.</p>
           <p class="gif-sources">Other graphics: <a href="https://blob.gifcities.org/gifcities/GTDXTMW3G26LSSVQFOG5TP5GSFTY5BJF.gif" target="_blank" rel="noreferrer">Link sword sprite</a>, <a href="https://blob.gifcities.org/gifcities/3O2DI7SQKZCCQW6AE2AMPQLB5NEMRALL.gif" target="_blank" rel="noreferrer">Furby banner</a>, <a href="https://blob.gifcities.org/gifcities/IDUELR2MBAVTTCQHG35O2GUIC3N6EELW.gif" target="_blank" rel="noreferrer">owl divider</a>, <a href="https://blob.gifcities.org/gifcities/W5RDMJSOJZKZVFUH4IVZ65LSY4SWSHKY.gif" target="_blank" rel="noreferrer">Link and Navi animation</a>, <a href="https://web.archive.org/web/20091027142229/http://hk.geocities.com/seiken3land/character_overall.html" target="_blank" rel="noreferrer">Secret of Mana sprite</a>, <a href="https://web.archive.org/web/20040426012924/http://www.geocities.com:80/finalfantasyfive/movepic/butsconfused.gif" target="_blank" rel="noreferrer">Final Fantasy V sprite</a>, <a href="https://spritedatabase.net/file/507" target="_blank" rel="noreferrer">Halo Zero Grunt sprite sheet (rip by Bonzai)</a>, <a href="https://web.archive.org/web/20020522194813/http://geocities.com:80/cyclonedude310/allyourbase2.gif" target="_blank" rel="noreferrer">All your base</a>, <a href="https://blob.gifcities.org/gifcities/K3QC5HKUYNGPBM2EIMEC6SLC6SHSWGFV.gif" target="_blank" rel="noreferrer">animated skyline</a>, <a href="https://web.archive.org/web/20040611104952/http://www.geocities.com/vr6dubeast/lazarMlinks.gif" target="_blank" rel="noreferrer">links blast</a>, <a href="https://blob.gifcities.org/gifcities/35KDEERUGB37DKCGH2CFXUIGJJROMR7M.gif" target="_blank" rel="noreferrer">skull divider</a>, <a href="https://blob.gifcities.org/gifcities/2MEQ6FWVIF2JQ56PAMC55OK5T5EBNCLP.gif" target="_blank" rel="noreferrer">stick-figure divider</a>, <a href="https://capstasher.neocities.org/88x31Buttons/classicgaming.gif" target="_blank" rel="noreferrer">ClassicGaming button</a>, <a href="https://webpage-1990-colourised.neocities.org/" target="_blank" rel="noreferrer">cursor, buttons, and construction banner</a>, and <a href="https://web.archive.org/web/20091025211245/http://geocities.com/xfreezingpointx/backrounds.html" target="_blank" rel="noreferrer">cloud background</a>.</p>
         </div>
       </div>
