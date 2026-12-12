@@ -178,3 +178,87 @@ window.helloFriend = () => {
   });
   toggle.disabled = false;
 })();
+
+(() => {
+  const tipPanel = document.getElementById("tip-panel");
+  const tipText = document.getElementById("tip-text");
+  const autoplayButton = document.getElementById("tip-autoplay");
+  const nextButton = document.getElementById("tip-next");
+  const tips = [
+    tipText.textContent,
+    "I placed first at the Army Research Lab's inaugural Ghidra Hackathon in 2021.",
+    "The homepage loads under 1 MB before music playback, and most of that is GIFs.",
+    "I crossed 500,000 Gamerscore by unlocking O.G. in 50 Cent: Blood on the Sand.",
+    "I took first place at Sandia's Tracer Fire cybersecurity event in 2021.",
+    "GIFs farther down the page load as you scroll near them.",
+    "I hit 1 million TrueAchievement points with Dragon of Legend in Yakuza Kiwami.",
+    "I received LULAC's Defender of Freedom Award in 2023 for my community outreach.",
+    "The soundtrack starts downloading when you press Play.",
+    "I earned all 33 achievements in RUINER, the game that inspired this site's favicon.",
+    "I earned my GIAC Penetration Tester certification in March 2025.",
+    "Holiday versions that swap automatically are on the to-do list.",
+    "I scored over 25,000 TrueAchievement points in Halo: The Master Chief Collection alone.",
+    "I was selected for CyberCorps' Scholarship for Service for the 2019–2021 school years.",
+  ];
+  let tipIndex = 0;
+  let timer;
+  let autoplay = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function nextTip(announce) {
+    tipIndex = (tipIndex + 1) % tips.length;
+    tipText.setAttribute("aria-live", announce ? "polite" : "off");
+    tipText.textContent = tips[tipIndex];
+  }
+
+  function scheduleTips() {
+    clearInterval(timer);
+    if (autoplay && !tipPanel.closest("[hidden]")) {
+      timer = setInterval(() => nextTip(false), 10_000);
+    }
+  }
+
+  function updateAutoplay() {
+    autoplayButton.textContent = autoplay ? "Pause" : "Resume";
+    autoplayButton.setAttribute("aria-label", `${autoplayButton.textContent} tips`);
+    tipText.setAttribute("aria-live", autoplay ? "off" : "polite");
+    scheduleTips();
+  }
+
+  autoplayButton.addEventListener("click", () => {
+    autoplay = !autoplay;
+    updateAutoplay();
+  });
+  nextButton.addEventListener("click", () => {
+    nextTip(true);
+    scheduleTips();
+  });
+  tipPanel.querySelector(".tip-controls").hidden = false;
+  updateAutoplay();
+
+  const restore = new Map();
+  for (const button of document.querySelectorAll(".window-minimize")) {
+    const panel = document.getElementById(button.getAttribute("aria-controls"));
+    const name = button.getAttribute("aria-label").slice("Minimize ".length);
+    const setExpanded = (expanded) => {
+      panel.hidden = !expanded;
+      button.textContent = expanded ? "_" : "□";
+      button.setAttribute("aria-expanded", String(expanded));
+      button.setAttribute("aria-label", `${expanded ? "Minimize" : "Restore"} ${name}`);
+      if (panel.contains(tipPanel)) scheduleTips();
+    };
+    restore.set(button.closest(".window"), () => setExpanded(true));
+    button.addEventListener("click", () => setExpanded(panel.hidden));
+    button.hidden = false;
+  }
+
+  function restoreLinkTarget(fragment) {
+    const target = document.getElementById(fragment.slice(1));
+    if (target) restore.get(target.closest(".window"))?.();
+  }
+
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest('a[href^="#"]');
+    if (link) restoreLinkTarget(link.hash);
+  });
+  addEventListener("hashchange", () => restoreLinkTarget(location.hash));
+})();

@@ -7,9 +7,9 @@
   <meta name="theme-color" content="#10082a">
   <title>Sebastian Quinones</title>
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-ruiner.png">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=f4554ec6e4">
   <link rel="preload" as="image" href="assets/neon-skyline.gif" fetchpriority="high" media="(max-width: 680px)">
-  <script src="cool-functions.js" defer></script>
+  <script src="cool-functions.js?v=a1aacc0ce5" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to the portfolio</a>
@@ -18,23 +18,32 @@
     <header class="window masthead">
       <div class="window-bar">
         <span class="window-title">sebastianxq.si</span>
-        <span class="window-controls" aria-hidden="true">□ ×</span>
+        <button class="window-minimize" type="button" aria-label="Minimize site header" aria-expanded="true" aria-controls="masthead-panel" hidden>_</button>
       </div>
-      <div class="masthead-content">
-        <div>
-          <img class="portfolio-title-gif" src="assets/portfolio-download-title.gif" width="468" height="60" alt="Progress window for downloading video game prices">
-          <h1>Sebastian Quinones</h1>
+      <div class="masthead-panel" id="masthead-panel">
+        <div class="masthead-content">
+          <div>
+            <img class="portfolio-title-gif" src="assets/portfolio-download-title.gif" width="468" height="60" alt="Progress window for downloading video game prices">
+            <h1>Sebastian Quinones</h1>
+          </div>
+          <div class="meme-stamp">
+            <img src="assets/all-your-base.gif" width="100" height="100" alt="Animated &quot;All your base are belong to us&quot; meme">
+          </div>
         </div>
-        <div class="meme-stamp">
-          <img src="assets/all-your-base.gif" width="100" height="100" alt="Animated &quot;All your base are belong to us&quot; meme">
+        <div class="tip-banner" id="tip-panel">
+          <p><strong class="tip-label">Did you know?</strong> <span id="tip-text" aria-live="off">I unlocked 1,001 Xbox achievements in a 100-day streak.</span></p>
+          <div class="tip-controls" hidden>
+            <button id="tip-autoplay" class="desktop-button" type="button" aria-label="Pause tips">Pause</button>
+            <button id="tip-next" class="desktop-button" type="button" aria-label="Next tip">Next</button>
+          </div>
         </div>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a href="#about">About</a>
+          <a href="#links">Other links</a>
+          <a href="#notebook">Notebook</a>
+          <a href="#contact">Contact</a>
+        </nav>
       </div>
-      <nav class="main-nav" aria-label="Main navigation">
-        <a href="#about">About</a>
-        <a href="#links">Other links</a>
-        <a href="#notebook">Notebook</a>
-        <a href="#contact">Contact</a>
-      </nav>
     </header>
 
     <div class="skyline-divider" role="img" aria-label="Repeating mirrored neon city skyline at night"></div>
@@ -44,8 +53,9 @@
         <section class="window side-window">
           <div class="window-bar">
             <span class="window-title">profile.txt</span>
+            <button class="window-minimize" type="button" aria-label="Minimize profile.txt" aria-expanded="true" aria-controls="profile-panel" hidden>_</button>
           </div>
-          <div class="window-body profile-body">
+          <div class="window-body profile-body" id="profile-panel">
             <img class="profile-portrait" src="assets/profile-portrait.jpg" width="225" height="350" loading="lazy" alt="Shinji Ikari resting his chin on his hand">
             <p><strong>Sebastian Quinones</strong><br>Senior Cyber Analyst<br>Achievement Hunter<br> </p>
             <p class="small-copy">Location: Cyberspace<br>Status: Available</p>
@@ -57,8 +67,9 @@
         <section class="window side-window mood-window bonk-window">
           <div class="window-bar alt-bar">
             <span class="window-title">conflict_resolution.gif</span>
+            <button class="window-minimize" type="button" aria-label="Minimize conflict_resolution.gif" aria-expanded="true" aria-controls="bonk-panel" hidden>_</button>
           </div>
-          <div class="mood-gif bonk-gif">
+          <div class="mood-gif bonk-gif" id="bonk-panel">
             <img src="assets/bonk.gif" width="190" height="187" loading="lazy" alt="Animated yellow face being bonked with a bat">
           </div>
         </section>
@@ -66,8 +77,9 @@
         <section class="window side-window">
           <div class="window-bar green-bar">
             <span class="window-title">site buttons</span>
+            <button class="window-minimize" type="button" aria-label="Minimize site buttons" aria-expanded="true" aria-controls="badges-panel" hidden>_</button>
           </div>
-          <div class="button-wall" aria-label="Retro website badges">
+          <div class="button-wall" id="badges-panel" aria-label="Retro website badges">
             <img src="assets/button-eyes.gif" width="88" height="31" loading="lazy" fetchpriority="low" alt="Best viewed with eyes">
             <img src="assets/button-notepad.gif" width="88" height="31" loading="lazy" fetchpriority="low" alt="Made with Microsoft Notepad">
             <img src="assets/button-html.gif" width="88" height="31" loading="lazy" fetchpriority="low" alt="W3C HTML 4.01">
@@ -90,8 +102,9 @@
         <section class="window gif-router" aria-labelledby="gif-router-title">
           <div class="window-bar checker-bar">
             <span class="window-title" id="gif-router-title">Choose a channel</span>
+            <button class="window-minimize" type="button" aria-label="Minimize channel selector" aria-expanded="true" aria-controls="channels-panel" hidden>_</button>
           </div>
-          <div class="window-body">
+          <div class="window-body" id="channels-panel">
             <div class="gif-navigation">
               <a class="gif-link tenchi-link" href="#about">
                 <span class="gif-screen">
@@ -130,8 +143,9 @@
           <div class="window-bar blue-bar">
             <span class="window-title">about.html</span>
             <a href="#top" class="top-link">Top</a>
+            <button class="window-minimize" type="button" aria-label="Minimize about.html" aria-expanded="true" aria-controls="about-panel" hidden>_</button>
           </div>
-          <div class="window-body prose">
+          <div class="window-body prose" id="about-panel">
             <h2>About me</h2>
             <p>Hi! I'm a senior cyber analyst with 8+ years of experience in security. I'm currently focusing on research towards stronger and more sensible integration of AI into existing software engineering and penetration testing workflows.</p>
             <p>In my free time, I'm an avid achievement hunter and content creator for private industry partners and communities across the interwebz. I've also recently become enthralled by what the internet used to be, so I've been developing this webpage on the side. This page loads less than 1 MB of data before music playback, mostly GIFs. A few tiny scripts handle things like the cursor and visitor counter.</p>
@@ -150,8 +164,9 @@
           <div class="window-bar green-bar">
             <span class="window-title">contact.elf</span>
             <a href="#top" class="top-link">Top</a>
+            <button class="window-minimize" type="button" aria-label="Minimize contact.elf" aria-expanded="true" aria-controls="contact-panel" hidden>_</button>
           </div>
-          <div class="window-body prose contact-body">
+          <div class="window-body prose contact-body" id="contact-panel">
             <img class="section-sprite" src="assets/rei-contact.gif" width="190" height="148" loading="lazy" fetchpriority="low" alt="Animated Rei Ayanami running with toast">
             <h2>Contact</h2>
             <p>For professional inquiries, <a href="mailto:sebastianq1290@gmail.com">send me an email!</a></p> <br>
@@ -167,13 +182,14 @@
           <div class="window-bar purple-bar">
             <span class="window-title">notebook.MD</span>
             <a href="#top" class="top-link">Top</a>
+            <button class="window-minimize" type="button" aria-label="Minimize notebook.MD" aria-expanded="true" aria-controls="notebook-panel" hidden>_</button>
           </div>
-          <div class="window-body prose notebook-body">
+          <div class="window-body prose notebook-body" id="notebook-panel">
             <img class="notebook-sprite" src="assets/notebook-link-clean.gif" width="165" height="188" loading="lazy" fetchpriority="low" alt="Animated Link with Navi from The Legend of Zelda">
             <h2>Notebook</h2>
             <ol class="log-list">
               <li>
-                <time datetime="2026-12-09">December 9th, 2026</time>
+                <time datetime="2026-12-09">December 9th, 2026</time> <span class="notebook-new">NEW!</span>
                 <p>Added the best hub world track for ambiance. Media player now functional!!</p>
 
                 <time datetime="2026-12-03">December 3rd, 2026</time>
@@ -195,8 +211,9 @@
           <div class="window-bar blue-bar">
             <span class="window-title" id="about-website-title">About Website.ascii</span>
             <a href="#top" class="top-link">Top</a>
+            <button class="window-minimize" type="button" aria-label="Minimize About Website.ascii" aria-expanded="true" aria-controls="about-website-panel" hidden>_</button>
           </div>
-          <div class="window-body prose about-website-body">
+          <div class="window-body prose about-website-body" id="about-website-panel">
             <img class="section-sprite" src="assets/asuka-website.gif" width="200" height="150" loading="lazy" fetchpriority="low" alt="Animated Asuka from Neon Genesis Evangelion">
             <p>I've developed this website mostly on a feature-by-feature basis. For this pet project, I did not feel the need to define the requirements or functionality ahead of time. For me, the creativity comes from pondering the site or getting inspired by other websites, so it's a sort of "unknown unknowns" scenario when it comes to how I design it. The only thing I knew for certain was that I wanted it to load fast and be extremely portable. I compressed many of the GIFs slightly to help with that. I did the same for the tracks in the media player.</p>
             <p>You can see the size information on the right side. The site uses lazy loading, so most GIFs load as you get close to them. The music tracks load when you press Play.</p>
@@ -210,8 +227,9 @@
           <div class="window-bar pink-bar">
             <span class="window-title">links.bin</span>
             <a href="#top" class="top-link">Top</a>
+            <button class="window-minimize" type="button" aria-label="Minimize links.bin" aria-expanded="true" aria-controls="links-panel" hidden>_</button>
           </div>
-          <div class="window-body prose">
+          <div class="window-body prose" id="links-panel">
             <h2>Other links</h2>
 
             <article class="link-row">
@@ -257,8 +275,9 @@
         <section class="window side-window" aria-labelledby="media-player-title">
           <div class="window-bar pink-bar">
             <span class="window-title" id="media-player-title">now playing</span>
+            <button class="window-minimize" type="button" aria-label="Minimize now playing" aria-expanded="true" aria-controls="player-panel" hidden>_</button>
           </div>
-          <div class="window-body now-playing">
+          <div class="window-body now-playing" id="player-panel">
             <div class="media-player">
               <div class="player-display">
                 <span class="player-disc" aria-hidden="true"></span>
@@ -288,8 +307,9 @@
         <section class="window side-window">
           <div class="window-bar blue-bar">
             <span class="window-title">current status</span>
+            <button class="window-minimize" type="button" aria-label="Minimize current status" aria-expanded="true" aria-controls="status-panel" hidden>_</button>
           </div>
-          <dl class="status-list window-body">
+          <dl class="status-list window-body" id="status-panel">
             <div><dt>Working on</dt><dd>Gears 3 Socialite ACE, OSCP training</dd></div>
             <div><dt>Playing</dt><dd>Spider-Man: Shattered Dimensions</dd></div>
             <div><dt>Recommended album</dt><dd>Morrissey – You Are the Quarry</dd></div>
@@ -300,8 +320,9 @@
           <section class="window side-window mood-window">
             <div class="window-bar purple-bar">
               <span class="window-title">mood.gif</span>
+              <button class="window-minimize" type="button" aria-label="Minimize mood.gif" aria-expanded="true" aria-controls="mood-panel" hidden>_</button>
             </div>
-            <div class="mood-gif">
+            <div class="mood-gif" id="mood-panel">
               <img src="assets/computer-rage.gif" width="240" height="175" loading="lazy" alt="Animated cartoon of a person striking a computer">
             </div>
           </section>
@@ -311,8 +332,9 @@
         <section class="window side-window counter-window">
           <div class="window-bar green-bar">
             <span class="window-title">visitors</span>
+            <button class="window-minimize" type="button" aria-label="Minimize visitors" aria-expanded="true" aria-controls="visitors-panel" hidden>_</button>
           </div>
-          <div class="window-body">
+          <div class="window-body" id="visitors-panel">
             <output class="counter" id="visitor-counter" data-endpoint="https://neon-save-point-hits.sebastianq1290.workers.dev/visitors" aria-label="Unique browser count">
               <span aria-hidden="true">–</span><span aria-hidden="true">–</span><span aria-hidden="true">–</span><span aria-hidden="true">–</span><span aria-hidden="true">–</span><span aria-hidden="true">–</span>
               <strong class="counter-label">Count unavailable</strong>
@@ -323,11 +345,12 @@
         <section class="window side-window counter-window">
           <div class="window-bar blue-bar">
             <span class="window-title">byte_me.dos</span>
+            <button class="window-minimize" type="button" aria-label="Minimize byte_me.dos" aria-expanded="true" aria-controls="size-panel" hidden>_</button>
           </div>
-          <div class="window-body">
+          <div class="window-body" id="size-panel">
             <output class="counter" aria-label="Total uncompressed site size">
               <small>Webpage Size</small>
-              <span>2,326.2 KB</span>
+              <span>2,335.1 KB</span>
             </output>
             <output class="counter" aria-label="Estimated first-visit transfer with an empty cache">
               <small>First Visit (Est.)</small>
