@@ -547,7 +547,8 @@ a:focus-visible {
 }
 
 .notebook-body,
-.about-website-body {
+.about-website-body,
+.contact-body {
   display: flow-root;
 }
 
@@ -558,7 +559,7 @@ a:focus-visible {
   image-rendering: pixelated;
 }
 
-.about-website-sprite {
+.section-sprite {
   float: right;
   max-width: 40%;
   margin: 0 0 .45rem .85rem;
@@ -964,7 +965,7 @@ a:focus-visible {
 }
 
 @media (max-width: 470px) {
-  .about-website-sprite {
+  .section-sprite {
     float: none;
     max-width: 100%;
     margin: 0 auto .65rem;
