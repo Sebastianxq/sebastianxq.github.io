@@ -7,9 +7,9 @@
   <meta name="theme-color" content="#10082a">
   <title>Sebastian Quinones</title>
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-ruiner.png">
-  <link rel="stylesheet" href="styles.css?v=7babb293b9">
+  <link rel="stylesheet" href="styles.css?v=61a58d2c6a">
   <link rel="preload" as="image" href="assets/neon-skyline.gif" fetchpriority="high" media="(max-width: 680px)">
-  <script src="cool-functions.js?v=59cae0a386" defer></script>
+  <script src="cool-functions.js?v=13b4872940" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to the portfolio</a>
@@ -74,6 +74,11 @@
           </div>
         </section>
 
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="assets/bonk-flames-divider-still.gif">
+          <img class="sidebar-full-width-strip" src="assets/bonk-flames-divider.gif" width="366" height="22" loading="lazy" fetchpriority="low" alt="">
+        </picture>
+
         <section class="window side-window">
           <div class="window-bar green-bar">
             <span class="window-title">site buttons</span>
@@ -100,7 +105,7 @@
             <span class="window-title" id="anime-buttons-title">anime buttons</span>
             <button class="window-minimize" type="button" aria-label="Minimize anime buttons" aria-expanded="true" aria-controls="anime-buttons-panel" hidden>_</button>
           </div>
-          <div class="button-wall anime-button-wall" id="anime-buttons-panel">
+          <div class="button-wall" id="anime-buttons-panel">
             <picture>
               <source media="(prefers-reduced-motion: reduce)" srcset="assets/anime-buttons/berserk-still.gif">
               <img src="assets/anime-buttons/berserk.gif" width="88" height="31" loading="lazy" fetchpriority="low" alt="Berserk (1997)">
@@ -133,10 +138,53 @@
               <source media="(prefers-reduced-motion: reduce)" srcset="assets/anime-buttons/tokyo-godfathers-still.gif">
               <img src="assets/anime-buttons/tokyo-godfathers.gif" width="88" height="31" loading="lazy" fetchpriority="low" alt="Tokyo Godfathers">
             </picture>
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="assets/anime-buttons/evangelion-still.gif">
+              <img src="assets/anime-buttons/evangelion.gif" width="88" height="31" loading="lazy" fetchpriority="low" alt="Neon Genesis Evangelion">
+            </picture>
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="assets/anime-buttons/serial-experiments-lain-still.gif">
+              <img src="assets/anime-buttons/serial-experiments-lain.gif" width="88" height="31" loading="lazy" fetchpriority="low" alt="Serial Experiments Lain">
+            </picture>
           </div>
         </section>
 
-        <img class="sidebar-full-width-strip" src="assets/site-buttons-furbies.gif" width="293" height="127" loading="lazy" fetchpriority="low" alt="Three cartoon Furbies with animated text">
+        <section class="window side-window" aria-labelledby="game-buttons-title">
+          <div class="window-bar pink-bar">
+            <span class="window-title" id="game-buttons-title">video game buttons</span>
+            <button class="window-minimize" type="button" aria-label="Minimize video game buttons" aria-expanded="true" aria-controls="game-buttons-panel" hidden>_</button>
+          </div>
+          <div class="button-wall" id="game-buttons-panel">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="assets/game-buttons/pokemon-still.gif">
+              <img src="assets/game-buttons/pokemon.gif" width="88" height="31" loading="lazy" fetchpriority="low" alt="Pokémon">
+            </picture>
+            <img src="assets/game-buttons/doombut.gif" width="88" height="31" loading="lazy" fetchpriority="low" alt="DOOM">
+            <img src="assets/game-buttons/half-life.gif" width="88" height="31" loading="lazy" fetchpriority="low" alt="Half-Life">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="assets/game-buttons/sapphirekirby-still.gif">
+              <img src="assets/game-buttons/sapphirekirby.gif" width="88" height="31" loading="lazy" fetchpriority="low" alt="Sapphire Kirby">
+            </picture>
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="assets/game-buttons/kombat-still.gif">
+              <img src="assets/game-buttons/kombat.gif" width="88" height="31" loading="lazy" fetchpriority="low" alt="Mortal Kombat">
+            </picture>
+            <img src="assets/game-buttons/donkey_kong_megasite_88x31.gif" width="88" height="31" loading="lazy" fetchpriority="low" alt="Donkey Kong">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="assets/game-buttons/mariotendo-still.gif">
+              <img src="assets/game-buttons/mariotendo.gif" width="88" height="31" loading="lazy" fetchpriority="low" alt="Mario">
+            </picture>
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="assets/game-buttons/diablo2-still.gif">
+              <img src="assets/game-buttons/diablo2.gif" width="88" height="31" loading="lazy" fetchpriority="low" alt="Diablo II">
+            </picture>
+            <img src="assets/game-buttons/quake.gif" width="88" height="31" loading="lazy" fetchpriority="low" alt="Quake">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="assets/game-buttons/starcraft-still.gif">
+              <img src="assets/game-buttons/starcraft.gif" width="88" height="31" loading="lazy" fetchpriority="low" alt="StarCraft">
+            </picture>
+          </div>
+        </section>
       </aside>
 
       <main id="main-content" class="main-column">
@@ -313,7 +361,7 @@
       </main>
 
       <aside class="side-column" aria-label="Site status and interests">
-        <section class="window side-window" aria-labelledby="media-player-title">
+        <section class="window side-window" id="player" aria-labelledby="media-player-title">
           <div class="window-bar pink-bar">
             <span class="window-title" id="media-player-title">now playing</span>
             <button class="window-minimize" type="button" aria-label="Minimize now playing" aria-expanded="true" aria-controls="player-panel" hidden>_</button>
@@ -363,6 +411,11 @@
           </dl>
         </section>
 
+        <picture title="Blue data line © 1996 Thomas Moos">
+          <source media="(prefers-reduced-motion: reduce)" srcset="assets/status-blue-line-still.gif">
+          <img class="sidebar-data-line" src="assets/status-blue-line.gif" width="690" height="12" loading="lazy" fetchpriority="low" alt="">
+        </picture>
+
         <div class="mood-stack">
           <section class="window side-window mood-window">
             <div class="window-bar purple-bar">
@@ -373,7 +426,10 @@
               <img src="assets/computer-rage.gif" width="240" height="175" loading="lazy" alt="Animated cartoon of a person striking a computer">
             </div>
           </section>
-          <img class="sidebar-full-width-strip" src="assets/mood-owl-divider.gif" width="600" height="50" loading="lazy" fetchpriority="low" alt="Animated owls perched along a line">
+          <picture>
+            <source media="(prefers-reduced-motion: reduce)" srcset="assets/mood-cat-divider-still.gif">
+            <img class="sidebar-full-width-strip" src="assets/mood-cat-divider.gif" width="379" height="23" loading="lazy" fetchpriority="low" alt="">
+          </picture>
         </div>
 
         <section class="window side-window counter-window">
@@ -401,10 +457,12 @@
             </output>
             <output class="counter" aria-label="Total uncompressed site size">
               <small>Webpage Size</small>
-              <span>3,037.2 KB</span>
+              <span>3,215.8 KB</span>
             </output>
           </div>
         </section>
+
+        <img class="sidebar-full-width-strip" src="assets/site-buttons-furbies.gif" width="293" height="127" loading="lazy" fetchpriority="low" alt="Three cartoon Furbies with animated text">
       </aside>
     </div>
 
@@ -422,15 +480,50 @@
           <p class="gif-sources">Music: <a href="https://gamemusic.bn-ent.net/release/897/" target="_blank" rel="noreferrer">Majula by Motoi Sakuraba</a> and <a href="https://musicbrainz.org/release/a3c4dd37-0d5d-4048-8c65-436b03aa16cd" target="_blank" rel="noreferrer">Astral Observatory by Koji Kondo</a>.</p>
           <details class="graphics-credits">
             <summary class="desktop-button">graphics credits</summary>
-            <p class="gif-sources">Anime buttons: <a href="https://tenor.com/view/berserk-berserk1997-guts-casca-griffith-gif-19762379" target="_blank" rel="noreferrer">Berserk (1997)</a>, <a href="https://tenor.com/view/lelouch-code-geass-geass-gif-19093104" target="_blank" rel="noreferrer">Code Geass</a>, <a href="https://tenor.com/view/monster-johan-liebert-gif-14465166893354954801" target="_blank" rel="noreferrer">Monster</a>, <a href="https://tenor.com/view/yu-yu-hakusho-spirit-gun-yusuke-urameshi-anime-gif-15548729" target="_blank" rel="noreferrer">Yu Yu Hakusho</a>, <a href="https://www.youtube.com/watch?v=HAicLGtVMSc&amp;t=40s" target="_blank" rel="noreferrer">Ranma ½ OVA</a>, <a href="https://blob.gifcities.org/gifcities/XFCTIBJBQF7KPGKJFALJKMVYI5DUOPBQ.gif" target="_blank" rel="noreferrer">Dragon Ball Z</a>, <a href="https://tenor.com/view/spirited-away-ghibli-studio-stars-gif-13228746" target="_blank" rel="noreferrer">Spirited Away</a>, and <a href="https://tenor.com/view/tokyo-godfathers-sniffing-miyuki-gif-10527214508323722552" target="_blank" rel="noreferrer">Tokyo Godfathers</a>.</p>
+            <p class="gif-sources">Anime buttons: <a href="https://cyber.dabamos.de/88x31/evangelion.gif" target="_blank" rel="noreferrer">Neon Genesis Evangelion</a>, <a href="https://tanukicomputing.neocities.org/button_wall" target="_blank" rel="noreferrer">Serial Experiments Lain</a>, <a href="https://tenor.com/view/berserk-berserk1997-guts-casca-griffith-gif-19762379" target="_blank" rel="noreferrer">Berserk (1997)</a>, <a href="https://tenor.com/view/lelouch-code-geass-geass-gif-19093104" target="_blank" rel="noreferrer">Code Geass</a>, <a href="https://tenor.com/view/monster-johan-liebert-gif-14465166893354954801" target="_blank" rel="noreferrer">Monster</a>, <a href="https://tenor.com/view/yu-yu-hakusho-spirit-gun-yusuke-urameshi-anime-gif-15548729" target="_blank" rel="noreferrer">Yu Yu Hakusho</a>, <a href="https://www.youtube.com/watch?v=HAicLGtVMSc&amp;t=40s" target="_blank" rel="noreferrer">Ranma ½ OVA</a>, <a href="https://blob.gifcities.org/gifcities/XFCTIBJBQF7KPGKJFALJKMVYI5DUOPBQ.gif" target="_blank" rel="noreferrer">Dragon Ball Z</a>, <a href="https://tenor.com/view/spirited-away-ghibli-studio-stars-gif-13228746" target="_blank" rel="noreferrer">Spirited Away</a>, and <a href="https://tenor.com/view/tokyo-godfathers-sniffing-miyuki-gif-10527214508323722552" target="_blank" rel="noreferrer">Tokyo Godfathers</a>.</p>
             <p class="gif-sources">GIF sources: <a href="https://web.archive.org/web/20090901182327/http://geocities.com/animeintegrity2/tenchi/index.html" target="_blank" rel="noreferrer">Tenchi Muyo!</a>, <a href="https://web.archive.org/web/20090831011159/http://geocities.com/brkenshin/Gifs_animados.htm" target="_blank" rel="noreferrer">Slayers</a>, <a href="https://web.archive.org/web/20020327035124/http://geocities.com:80/christopher_leonhart/utani.gif" target="_blank" rel="noreferrer">Utena</a>, and <a href="https://web.archive.org/web/20091027045241/http://de.geocities.com/sandra_koch2002/Image/animated_gifs/lain.gif" target="_blank" rel="noreferrer">Lain</a>.</p>
             <p class="gif-sources">New graphics: <a href="https://web.archive.org/web/20090829024959im_/http://www.geocities.com/orca7585/nge/rei/rei.gif" target="_blank" rel="noreferrer">Rei animation</a>, <a href="https://web.archive.org/web/20020227033341if_/http://geocities.com:80/evaclips1/AsukaGif11.gif" target="_blank" rel="noreferrer">Asuka animation</a>, <a href="https://blob.gifcities.org/gifcities/55VPDR54TJDCRH7DMFEPLI5EUAQKLDIF.gif" target="_blank" rel="noreferrer">video-game download window</a>, <a href="https://blob.gifcities.org/gifcities/IP5WRPTA46L63MMHMRJZG4HMJ3JK5VMB.gif" target="_blank" rel="noreferrer">computer-rage cartoon</a>, <a href="https://tenor.com/view/bonk-gif-6795175285593626840" target="_blank" rel="noreferrer">bonk reaction</a>, <a href="https://blob.gifcities.org/gifcities/UFVRI2CUJ5ZQVSTQJ2UJYYRV6U5HC7CL.gif" target="_blank" rel="noreferrer">pink waveform divider</a>, <a href="https://blob.gifcities.org/gifcities/5ADG7UWMRI37PKUBU3NLGUYOZR4UTIKA.gif" target="_blank" rel="noreferrer">I worry about you strip</a>, and <a href="https://blob.gifcities.org/gifcities/2QDKF6QZFFIFUDQDOIEIVDUN3CFDPD4L.gif" target="_blank" rel="noreferrer">breathe strip</a>.</p>
-            <p class="gif-sources">Other graphics: <a href="https://blob.gifcities.org/gifcities/GTDXTMW3G26LSSVQFOG5TP5GSFTY5BJF.gif" target="_blank" rel="noreferrer">Link sword sprite</a>, <a href="https://blob.gifcities.org/gifcities/3O2DI7SQKZCCQW6AE2AMPQLB5NEMRALL.gif" target="_blank" rel="noreferrer">Furby banner</a>, <a href="https://blob.gifcities.org/gifcities/IDUELR2MBAVTTCQHG35O2GUIC3N6EELW.gif" target="_blank" rel="noreferrer">owl divider</a>, <a href="https://blob.gifcities.org/gifcities/W5RDMJSOJZKZVFUH4IVZ65LSY4SWSHKY.gif" target="_blank" rel="noreferrer">Link and Navi animation</a>, <a href="https://web.archive.org/web/20091027142229/http://hk.geocities.com/seiken3land/character_overall.html" target="_blank" rel="noreferrer">Secret of Mana sprite</a>, <a href="https://web.archive.org/web/20040426012924/http://www.geocities.com:80/finalfantasyfive/movepic/butsconfused.gif" target="_blank" rel="noreferrer">Final Fantasy V sprite</a>, <a href="https://spritedatabase.net/file/507" target="_blank" rel="noreferrer">Halo Zero Grunt sprite sheet (rip by Bonzai)</a>, <a href="https://web.archive.org/web/20020522194813/http://geocities.com:80/cyclonedude310/allyourbase2.gif" target="_blank" rel="noreferrer">All your base</a>, <a href="https://blob.gifcities.org/gifcities/K3QC5HKUYNGPBM2EIMEC6SLC6SHSWGFV.gif" target="_blank" rel="noreferrer">animated skyline</a>, <a href="https://web.archive.org/web/20040611104952/http://www.geocities.com/vr6dubeast/lazarMlinks.gif" target="_blank" rel="noreferrer">links blast</a>, <a href="https://blob.gifcities.org/gifcities/35KDEERUGB37DKCGH2CFXUIGJJROMR7M.gif" target="_blank" rel="noreferrer">skull divider</a>, <a href="https://blob.gifcities.org/gifcities/2MEQ6FWVIF2JQ56PAMC55OK5T5EBNCLP.gif" target="_blank" rel="noreferrer">stick-figure divider</a>, <a href="https://capstasher.neocities.org/88x31Buttons/classicgaming.gif" target="_blank" rel="noreferrer">ClassicGaming button</a>, <a href="https://webpage-1990-colourised.neocities.org/" target="_blank" rel="noreferrer">cursor, buttons, and construction banner</a>, and <a href="https://web.archive.org/web/20091025211245/http://geocities.com/xfreezingpointx/backrounds.html" target="_blank" rel="noreferrer">cloud background</a>.</p>
+            <p class="gif-sources">Other graphics: <a href="https://blob.gifcities.org/gifcities/KN2OZXRSYGZJTMIIG5WAC6MIE6TVNXEN.gif" target="_blank" rel="noreferrer">Blue data line © 1996 Thomas Moos</a>, <a href="https://cyber.dabamos.de/88x31/" target="_blank" rel="noreferrer">Video game buttons</a>, <a href="https://blob.gifcities.org/gifcities/BJUBWHH7S37RHJ2NIES6BU7CZGXEUNO2.gif" target="_blank" rel="noreferrer">Kero Start sprite</a>, <a href="https://blob.gifcities.org/gifcities/GTDXTMW3G26LSSVQFOG5TP5GSFTY5BJF.gif" target="_blank" rel="noreferrer">Link sword sprite</a>, <a href="https://blob.gifcities.org/gifcities/3O2DI7SQKZCCQW6AE2AMPQLB5NEMRALL.gif" target="_blank" rel="noreferrer">Furby banner</a>, <a href="https://blob.gifcities.org/gifcities/247IXO3PW44UT773YQF2L64SZU47NJMK.gif" target="_blank" rel="noreferrer">pixel cat parade by Lucy Rand</a>, <a href="https://blob.gifcities.org/gifcities/4JLQPETFOTTS7BTWOXYKYQL3EV2KN6WN.gif" target="_blank" rel="noreferrer">pixel flames divider</a>, <a href="https://blob.gifcities.org/gifcities/W5RDMJSOJZKZVFUH4IVZ65LSY4SWSHKY.gif" target="_blank" rel="noreferrer">Link and Navi animation</a>, <a href="https://web.archive.org/web/20091027142229/http://hk.geocities.com/seiken3land/character_overall.html" target="_blank" rel="noreferrer">Secret of Mana sprite</a>, <a href="https://web.archive.org/web/20040426012924/http://www.geocities.com:80/finalfantasyfive/movepic/butsconfused.gif" target="_blank" rel="noreferrer">Final Fantasy V sprite</a>, <a href="https://spritedatabase.net/file/507" target="_blank" rel="noreferrer">Halo Zero Grunt sprite sheet (rip by Bonzai)</a>, <a href="https://web.archive.org/web/20020522194813/http://geocities.com:80/cyclonedude310/allyourbase2.gif" target="_blank" rel="noreferrer">All your base</a>, <a href="https://blob.gifcities.org/gifcities/K3QC5HKUYNGPBM2EIMEC6SLC6SHSWGFV.gif" target="_blank" rel="noreferrer">animated skyline</a>, <a href="https://web.archive.org/web/20040611104952/http://www.geocities.com/vr6dubeast/lazarMlinks.gif" target="_blank" rel="noreferrer">links blast</a>, <a href="https://blob.gifcities.org/gifcities/35KDEERUGB37DKCGH2CFXUIGJJROMR7M.gif" target="_blank" rel="noreferrer">skull divider</a>, <a href="https://blob.gifcities.org/gifcities/2MEQ6FWVIF2JQ56PAMC55OK5T5EBNCLP.gif" target="_blank" rel="noreferrer">stick-figure divider</a>, <a href="https://capstasher.neocities.org/88x31Buttons/classicgaming.gif" target="_blank" rel="noreferrer">ClassicGaming button</a>, <a href="https://webpage-1990-colourised.neocities.org/" target="_blank" rel="noreferrer">cursor, buttons, and construction banner</a>, and <a href="https://web.archive.org/web/20091025211245/http://geocities.com/xfreezingpointx/backrounds.html" target="_blank" rel="noreferrer">cloud background</a>.</p>
           </details>
         </div>
       </div>
       <img class="footer-sprite" src="assets/footer-link-spin.gif" width="48" height="52" loading="lazy" fetchpriority="low" alt="Pixel Link spinning his sword amid sparkles">
     </footer>
+  </div>
+
+  <div class="taskbar">
+    <details class="taskbar-start">
+      <summary>
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="assets/start-kero-still.gif">
+          <img src="assets/start-kero.gif" width="20" height="20" alt="">
+        </picture>
+        Start
+      </summary>
+      <nav class="start-menu" aria-label="Start menu">
+        <a href="#about">About me</a>
+        <a href="#notebook">Notebook</a>
+        <a href="#links">Other links</a>
+        <a href="#contact">Contact</a>
+        <a href="#player">Media Player</a>
+        <hr>
+        <a href="mailto:sebastianq1290@gmail.com">Email Sebastian</a>
+        <a href="https://github.com/Sebastianxq">GitHub</a>
+        <a href="https://www.linkedin.com/in/sebastianxq/">LinkedIn</a>
+        <a href="https://www.trueachievements.com/gamer/The+S+bot+9000">TrueAchievements</a>
+      </nav>
+    </details>
+    <nav class="taskbar-links" aria-label="Taskbar">
+      <a href="#about">about.html</a>
+      <a href="#notebook">notebook.MD</a>
+      <a href="#links">links.bin</a>
+      <a href="#contact">contact.elf</a>
+      <a href="#player">Media Player</a>
+    </nav>
+    <div class="taskbar-tray">
+      <span aria-hidden="true">♪</span>
+      <span id="taskbar-clock"></span>
+    </div>
   </div>
 </body>
 </html>

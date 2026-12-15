@@ -44,7 +44,7 @@ window.helloFriend = () => {
   if (!matchMedia("(any-pointer: fine) and (prefers-reduced-motion: no-preference)").matches) return;
 
   const points = Array(8).fill(null);
-  const interactive = "a, button, input, textarea, select, [role='button']";
+  const interactive = "a, button, input, textarea, select, .taskbar-start summary, [role='button']";
   let trail;
   let newestPoint = null;
   let frameId = 0;
@@ -296,4 +296,30 @@ window.helloFriend = () => {
     if (link) restoreLinkTarget(link.hash);
   });
   addEventListener("hashchange", () => restoreLinkTarget(location.hash));
+})();
+
+(() => {
+  const start = document.querySelector(".taskbar-start");
+  const button = start.querySelector("summary");
+  const clock = document.getElementById("taskbar-clock");
+
+  document.addEventListener("click", (event) => {
+    if (start.open && !button.contains(event.target)) start.open = false;
+  });
+  document.addEventListener("focusin", (event) => {
+    if (start.open && !start.contains(event.target)) start.open = false;
+  });
+  document.addEventListener("keydown", (event) => {
+    if (start.open && event.key === "Escape") {
+      start.open = false;
+      button.focus();
+    }
+  });
+
+  function updateClock() {
+    const now = new Date();
+    clock.textContent = now.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+    setTimeout(updateClock, 60_000 - now.getTime() % 60_000);
+  }
+  updateClock();
 })();
