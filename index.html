@@ -7,9 +7,9 @@
   <meta name="theme-color" content="#10082a">
   <title>Sebastian Quinones</title>
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-ruiner.png">
-  <link rel="stylesheet" href="styles.css?v=6efca7502b">
+  <link rel="stylesheet" href="styles.css?v=7babb293b9">
   <link rel="preload" as="image" href="assets/neon-skyline.gif" fetchpriority="high" media="(max-width: 680px)">
-  <script src="cool-functions.js?v=7fd9f3bb35" defer></script>
+  <script src="cool-functions.js?v=59cae0a386" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to the portfolio</a>
@@ -320,25 +320,28 @@
           </div>
           <div class="window-body now-playing" id="player-panel">
             <div class="media-player">
-              <fieldset class="player-display" id="playlist" aria-label="Choose a track" disabled>
-                <label class="player-track">
-                  <input class="player-disc" type="radio" name="track" value="assets/soundtrack/majula.webm" data-duration="196" checked>
-                  <span><strong>Majula</strong><small>Dark Souls II</small></span>
-                </label>
-                <label class="player-track">
-                  <input class="player-disc" type="radio" name="track" value="assets/soundtrack/astral-observatory.webm" data-duration="84">
-                  <span><strong>Astral Observatory</strong><small>Majora’s Mask</small></span>
-                </label>
-                <small class="player-count">Track 01 of 02</small>
-              </fieldset>
+              <div class="player-display" id="playlist">
+                <div class="player-info" aria-live="polite" aria-atomic="true">
+                  <span class="player-disc" aria-hidden="true"></span>
+                  <div class="player-track" data-src="assets/soundtrack/majula.webm" data-duration="196">
+                    <strong>Majula</strong><small>Dark Souls II</small>
+                  </div>
+                  <div class="player-track" data-src="assets/soundtrack/astral-observatory.webm" data-duration="84" hidden>
+                    <strong>Astral Observatory</strong><small>Majora’s Mask</small>
+                  </div>
+                </div>
+                <div class="player-readout">
+                  <span class="player-count"><span role="img" aria-label="Repeat all" title="Repeat all">↻</span> <span id="track-number">01/02</span></span>
+                  <span class="player-time"><span id="player-elapsed">0:00</span>/<span id="player-duration">3:16</span></span>
+                </div>
+              </div>
               <audio id="soundtrack" preload="none"></audio>
               <input class="player-line" id="player-seek" type="range" min="0" step="1" value="0" aria-label="Seek within Majula" disabled>
-              <div class="player-transport">
-                <div class="player-controls">
-                  <button id="player-toggle" type="button" aria-label="Play" disabled>▶</button>
-                  <button id="player-stop" type="button" aria-label="Stop" disabled>■</button>
-                </div>
-                <span class="player-time"><span id="player-elapsed">0:00</span>/<span id="player-duration">3:16</span></span>
+              <div class="player-controls">
+                <button id="player-prev" type="button" aria-label="Previous track" title="Previous track" disabled>◀</button>
+                <button id="player-toggle" type="button" aria-label="Play" disabled>▶</button>
+                <button id="player-stop" type="button" aria-label="Stop" disabled>■</button>
+                <button id="player-next" type="button" aria-label="Next track" title="Next track" disabled>▶</button>
               </div>
               <p class="player-status" id="player-status" role="status"></p>
               <noscript><small>Enable JavaScript to play music.</small></noscript>
@@ -392,13 +395,13 @@
             <button class="window-minimize" type="button" aria-label="Minimize byte_me.dos" aria-expanded="true" aria-controls="size-panel" hidden>_</button>
           </div>
           <div class="window-body" id="size-panel">
-            <output class="counter" aria-label="Total uncompressed site size">
-              <small>Webpage Size</small>
-              <span>3,036.3 KB</span>
-            </output>
             <output class="counter" aria-label="Estimated first-visit transfer with an empty cache">
               <small>First Visit (Est.)</small>
               <span>450–680 KB</span>
+            </output>
+            <output class="counter" aria-label="Total uncompressed site size">
+              <small>Webpage Size</small>
+              <span>3,037.2 KB</span>
             </output>
           </div>
         </section>

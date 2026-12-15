@@ -726,9 +726,7 @@ a:focus-visible {
 }
 
 .player-display {
-  min-width: 0;
-  margin: 0;
-  padding: .2rem .35rem;
+  padding: .25rem .35rem .35rem;
   border: 1px solid;
   border-color: #271c4b #8b78be #a78ed8 #302458;
   border-radius: 3px;
@@ -738,37 +736,21 @@ a:focus-visible {
   font: .75rem/1.2 "Courier New", Courier, monospace;
 }
 
-.player-track {
+.player-info {
   display: flex;
   align-items: center;
   gap: .4rem;
-  padding: .3rem 0;
-  cursor: url("assets/cursor-link.gif"), pointer;
-}
-
-.player-track + .player-track {
-  border-top: 1px solid #384962;
+  min-height: 3.55rem;
 }
 
 .player-disc {
-  appearance: none;
   flex: 0 0 21px;
   height: 21px;
-  margin: 0;
   border: 1px solid #b7b7ed;
   border-radius: 50%;
-}
-
-.player-disc:checked {
   background:
     radial-gradient(circle, #1e2641 0 2px, #dbdafe 2px 3px, transparent 3px),
     conic-gradient(from 40deg, #738bd7, #aef0ed, #9f7cd0, #e4a6d8, #738bd7);
-}
-
-@media (forced-colors: active) {
-  .player-disc {
-    appearance: auto;
-  }
 }
 
 .player-track strong,
@@ -781,17 +763,32 @@ a:focus-visible {
   overflow-wrap: anywhere;
 }
 
-.player-track small,
-.player-count {
+.player-track small {
   color: #b6d4ea;
   font-size: .67rem;
 }
 
+.player-readout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .2rem;
+  flex-wrap: wrap;
+  padding-top: .25rem;
+  border-top: 1px solid #384962;
+}
+
 .player-count {
-  display: block;
-  padding: .18rem 0;
-  text-align: center;
+  display: flex;
+  align-items: center;
+  gap: .22rem;
   color: #dbc1f7;
+  font-size: .7rem;
+}
+
+.player-count [role="img"] {
+  color: #79e7d6;
+  font: bold 1rem/1 Arial, sans-serif;
 }
 
 .sidebar-gif-strip {
@@ -842,20 +839,16 @@ a:focus-visible {
   opacity: .65;
 }
 
-.player-transport {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: .3rem;
-}
-
 .player-controls {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 1fr 1fr;
   gap: .2rem;
 }
 
 .player-controls button {
-  width: 31px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   min-height: 30px;
   padding: .1rem;
   border: 1px solid;
@@ -865,6 +858,20 @@ a:focus-visible {
   background: linear-gradient(#d8f9fb, #8bd4e5 49%, #5cacc9 50%, #98d7e6);
   box-shadow: 0 1px 0 #251e4d;
   font: 700 .82rem/1 Arial, sans-serif;
+}
+
+#player-prev,
+#player-next {
+  border-color: #eee4ff #544d90 #413674 #cbb6fb;
+  background: linear-gradient(#ece0ff, #c1adef 49%, #9583da 50%, #c4adf0);
+}
+
+#player-prev::before,
+#player-next::after {
+  content: "";
+  width: 2px;
+  height: .78rem;
+  background: currentColor;
 }
 
 .player-controls #player-stop {
@@ -885,7 +892,6 @@ a:focus-visible {
 }
 
 .player-controls button:focus-visible,
-.player-disc:focus-visible,
 .player-line:focus-visible {
   outline: 2px dotted #f5e1ff;
   outline-offset: 2px;

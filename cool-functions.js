@@ -44,7 +44,7 @@ window.helloFriend = () => {
   if (!matchMedia("(any-pointer: fine) and (prefers-reduced-motion: no-preference)").matches) return;
 
   const points = Array(8).fill(null);
-  const interactive = "a, button, input, textarea, select, .player-track, [role='button']";
+  const interactive = "a, button, input, textarea, select, [role='button']";
   let trail;
   let newestPoint = null;
   let frameId = 0;
@@ -102,9 +102,10 @@ window.helloFriend = () => {
 
 (() => {
   const audio = document.querySelector("#soundtrack");
-  const playlist = document.querySelector("#playlist");
-  const tracks = [...playlist.querySelectorAll('input[name="track"]')];
-  const count = playlist.querySelector(".player-count");
+  const tracks = document.querySelectorAll("#playlist .player-track");
+  const count = document.querySelector("#track-number");
+  const previous = document.querySelector("#player-prev");
+  const next = document.querySelector("#player-next");
   const toggle = document.querySelector("#player-toggle");
   const stop = document.querySelector("#player-stop");
   const seek = document.querySelector("#player-seek");
@@ -117,7 +118,7 @@ window.helloFriend = () => {
     return;
   }
 
-  let track;
+  let trackIndex = 0;
 
   function formatTime(seconds) {
     const wholeSeconds = Math.floor(seconds);
@@ -134,13 +135,13 @@ window.helloFriend = () => {
   }
 
   function updateControls() {
-    const paused = audio.paused || audio.ended;
+    const paused = audio.paused || audio.ended || audio.error;
     toggle.textContent = paused ? "▶" : "▌▌";
     toggle.setAttribute("aria-label", paused ? "Play" : "Pause");
     updatePosition();
   }
 
-  for (const event of ["play", "pause", "ended"]) {
+  for (const event of ["play", "pause"]) {
     audio.addEventListener(event, updateControls);
   }
   audio.addEventListener("timeupdate", updatePosition);
@@ -159,7 +160,7 @@ window.helloFriend = () => {
 
   async function playTrack() {
     status.textContent = "";
-    if (!audio.hasAttribute("src") || audio.error) audio.src = track.value;
+    if (!audio.hasAttribute("src") || audio.error) audio.src = tracks[trackIndex].dataset.src;
     try {
       await audio.play();
     } catch (error) {
@@ -168,12 +169,14 @@ window.helloFriend = () => {
     }
   }
 
-  function selectTrack() {
-    const playing = !audio.paused && !audio.ended && !audio.error;
-    track = tracks.find((input) => input.checked);
-    const title = track.labels[0].querySelector("strong").textContent;
-    const number = String(tracks.indexOf(track) + 1).padStart(2, "0");
-    count.textContent = `Track ${number} of ${String(tracks.length).padStart(2, "0")}`;
+  function changeTrack(step, play = !audio.paused && !audio.error) {
+    tracks[trackIndex].hidden = true;
+    trackIndex = (trackIndex + step + tracks.length) % tracks.length;
+    const track = tracks[trackIndex];
+    track.hidden = false;
+    const title = track.querySelector("strong").textContent;
+    const number = String(trackIndex + 1).padStart(2, "0");
+    count.textContent = `${number}/${String(tracks.length).padStart(2, "0")}`;
 
     // Release the previous file without fetching the new one while paused.
     if (audio.hasAttribute("src")) {
@@ -185,10 +188,14 @@ window.helloFriend = () => {
     seek.disabled = true;
     seek.setAttribute("aria-label", `Seek within ${title}`);
     updateControls();
-    if (playing) playTrack();
+    if (play) playTrack();
   }
 
-  playlist.addEventListener("change", selectTrack);
+  previous.addEventListener("click", () => changeTrack(-1));
+  next.addEventListener("click", () => changeTrack(1));
+  audio.addEventListener("ended", () => {
+    if (audio.ended) changeTrack(1, true);
+  });
   toggle.addEventListener("click", () => {
     if (audio.paused || audio.ended || audio.error) playTrack();
     else audio.pause();
@@ -202,8 +209,8 @@ window.helloFriend = () => {
     audio.currentTime = Number(seek.value);
     updatePosition();
   });
-  selectTrack();
-  playlist.disabled = false;
+  previous.disabled = false;
+  next.disabled = false;
   toggle.disabled = false;
 })();
 
