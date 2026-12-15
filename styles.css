@@ -132,6 +132,8 @@ a:focus-visible {
 }
 
 .window-bar {
+  --bar: var(--cyan);
+  --highlight: #c7f9ff;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -140,7 +142,7 @@ a:focus-visible {
   padding: .22rem .45rem;
   border-bottom: 2px solid var(--white);
   color: #080812;
-  background: repeating-linear-gradient(90deg, var(--cyan) 0 7px, #c7f9ff 7px 14px);
+  background: repeating-linear-gradient(90deg, var(--bar) 0 7px, var(--highlight) 7px 14px);
   font: 700 .82rem/1.3 "Courier New", Courier, monospace;
 }
 
@@ -193,7 +195,7 @@ a:focus-visible {
   position: absolute;
   inset: 6px 5px;
   border: 1px solid #baa8d1;
-  background: #221a3ba8;
+  background: #403455;
   content: "";
 }
 
@@ -229,34 +231,90 @@ a:focus-visible {
 }
 
 .alt-bar {
-  background: repeating-linear-gradient(90deg, var(--purple) 0 7px, #d9c9ff 7px 14px);
+  --bar: var(--purple);
+  --highlight: #d9c9ff;
 }
 
 .green-bar {
-  background: repeating-linear-gradient(90deg, var(--green) 0 7px, #c8ffdc 7px 14px);
+  --bar: var(--green);
+  --highlight: #c8ffdc;
 }
 
 .blue-bar {
-  background: repeating-linear-gradient(90deg, #5587ff 0 7px, #b9ccff 7px 14px);
+  --bar: #5587ff;
+  --highlight: #b9ccff;
 }
 
 .pink-bar {
-  background: repeating-linear-gradient(90deg, var(--pink) 0 7px, #ffc5ed 7px 14px);
+  --bar: var(--pink);
+  --highlight: #ffc5ed;
 }
 
 .purple-bar {
-  background: repeating-linear-gradient(90deg, #8e62ff 0 7px, #d2c3ff 7px 14px);
+  --bar: #8e62ff;
+  --highlight: #d2c3ff;
 }
 
 .checker-bar {
-  background-color: var(--pink);
-  background-image:
-    linear-gradient(45deg, #ffd0ef 25%, transparent 25%),
-    linear-gradient(-45deg, #ffd0ef 25%, transparent 25%),
-    linear-gradient(45deg, transparent 75%, #ffd0ef 75%),
-    linear-gradient(-45deg, transparent 75%, #ffd0ef 75%);
-  background-position: 0 0, 0 7px, 7px -7px, -7px 0;
-  background-size: 14px 14px;
+  background: repeating-conic-gradient(var(--bar) 0 25%, var(--highlight) 25% 50%) 0 0 / 14px 14px;
+}
+
+.diamond-bar {
+  background: repeating-conic-gradient(from 45deg, var(--bar) 0 25%, var(--highlight) 25% 50%) center / 16px 16px;
+}
+
+.slash-bar {
+  background: repeating-linear-gradient(135deg, var(--bar) 0 6px, var(--highlight) 6px 12px);
+}
+
+.mail-bar {
+  background: var(--bar);
+}
+
+.mail-bar .window-title {
+  order: -1;
+}
+
+.mail-bar::before {
+  content: "";
+  flex: 1;
+  height: 14px;
+  background: url("assets/header-mail.gif") center space no-repeat;
+  image-rendering: pixelated;
+}
+
+.grid-bar {
+  background:
+    linear-gradient(var(--bar) 1px, transparent 1px),
+    linear-gradient(90deg, var(--bar) 1px, transparent 1px) var(--highlight);
+  background-size: 8px 8px;
+}
+
+.star-bar {
+  background: #7752c4 url("assets/header-stars.gif") right top;
+}
+
+.blueprint-bar {
+  background: #274975 url("assets/header-blueprint.gif") right top repeat;
+  image-rendering: pixelated;
+}
+
+.houndstooth-bar {
+  background: #e3bed7 url("assets/header-houndstooth.gif") repeat;
+  image-rendering: pixelated;
+}
+
+.level-bar {
+  background: #642a76 url("assets/header-levels.gif") left bottom repeat-x;
+}
+
+.bits-bar {
+  background: #2e55b5 url("assets/header-bits.gif") left top;
+}
+
+.dither-bar {
+  background: var(--yellow) url("assets/header-dither.gif?v=bd93bf4b38") left top / 8px 100% repeat-x;
+  image-rendering: pixelated;
 }
 
 .window-body {
@@ -719,6 +777,15 @@ a:focus-visible {
   min-height: 150px;
 }
 
+.contact-body svg {
+  position: absolute;
+}
+
+/* Replace the GIF's pale outer pixel with a dark outline on each frame. */
+.contact-body .section-sprite {
+  filter: url("#rei-outline");
+}
+
 .now-playing {
   padding: .4rem;
 }
@@ -989,6 +1056,8 @@ a:focus-visible {
 .bonk-window .window-bar {
   min-width: 0;
   overflow: hidden;
+  gap: .1rem;
+  padding-inline: .25rem;
 }
 
 .bonk-window .window-title {
@@ -996,7 +1065,7 @@ a:focus-visible {
   padding-inline: .18rem;
   overflow: hidden;
   font-size: .67rem;
-  letter-spacing: -.025em;
+  letter-spacing: -.05em;
   text-overflow: clip;
   white-space: nowrap;
 }
@@ -1196,6 +1265,13 @@ a:focus-visible {
 @media (max-width: 900px) {
   .taskbar-links {
     display: none;
+  }
+}
+
+@media (min-width: 681px) and (max-width: 930px) {
+  .bonk-window .window-title {
+    font-size: .625rem;
+    letter-spacing: -.065em;
   }
 }
 
