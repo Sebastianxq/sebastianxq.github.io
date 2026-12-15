@@ -726,10 +726,9 @@ a:focus-visible {
 }
 
 .player-display {
-  display: flex;
-  align-items: center;
-  gap: .4rem;
-  padding: .4rem .35rem;
+  min-width: 0;
+  margin: 0;
+  padding: .2rem .35rem;
   border: 1px solid;
   border-color: #271c4b #8b78be #a78ed8 #302458;
   border-radius: 3px;
@@ -739,14 +738,37 @@ a:focus-visible {
   font: .75rem/1.2 "Courier New", Courier, monospace;
 }
 
+.player-track {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .3rem 0;
+  cursor: url("assets/cursor-link.gif"), pointer;
+}
+
+.player-track + .player-track {
+  border-top: 1px solid #384962;
+}
+
 .player-disc {
+  appearance: none;
   flex: 0 0 21px;
   height: 21px;
+  margin: 0;
   border: 1px solid #b7b7ed;
   border-radius: 50%;
+}
+
+.player-disc:checked {
   background:
     radial-gradient(circle, #1e2641 0 2px, #dbdafe 2px 3px, transparent 3px),
     conic-gradient(from 40deg, #738bd7, #aef0ed, #9f7cd0, #e4a6d8, #738bd7);
+}
+
+@media (forced-colors: active) {
+  .player-disc {
+    appearance: auto;
+  }
 }
 
 .player-track strong,
@@ -755,16 +777,20 @@ a:focus-visible {
 }
 
 .player-track strong {
-  font-size: .95rem;
+  font-size: .89rem;
+  overflow-wrap: anywhere;
 }
 
-.player-track small {
+.player-track small,
+.player-count {
   color: #b6d4ea;
   font-size: .67rem;
 }
 
-.player-track .player-count {
-  margin-top: .18rem;
+.player-count {
+  display: block;
+  padding: .18rem 0;
+  text-align: center;
   color: #dbc1f7;
 }
 
@@ -859,6 +885,7 @@ a:focus-visible {
 }
 
 .player-controls button:focus-visible,
+.player-disc:focus-visible,
 .player-line:focus-visible {
   outline: 2px dotted #f5e1ff;
   outline-offset: 2px;
@@ -1023,6 +1050,13 @@ a:focus-visible {
   color: var(--muted);
 }
 
+.graphics-credits summary {
+  width: fit-content;
+  margin: .4rem auto;
+  padding: .25rem .45rem;
+  cursor: url("assets/cursor-link.gif"), pointer;
+}
+
 @media (max-width: 930px) {
   .page-columns {
     grid-template-columns: 170px minmax(0, 1fr);
@@ -1102,9 +1136,8 @@ a:focus-visible {
     display: flex;
   }
 
-  .button-wall,
-  .counter-window,
-  .page-columns > .side-column:last-child > .side-window:first-child {
+  .button-wall:not(.anime-button-wall),
+  .counter-window {
     display: none;
   }
 

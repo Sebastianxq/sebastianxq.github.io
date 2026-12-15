@@ -44,7 +44,7 @@ window.helloFriend = () => {
   if (!matchMedia("(any-pointer: fine) and (prefers-reduced-motion: no-preference)").matches) return;
 
   const points = Array(8).fill(null);
-  const interactive = "a, button, input, textarea, select, [role='button']";
+  const interactive = "a, button, input, textarea, select, .player-track, [role='button']";
   let trail;
   let newestPoint = null;
   let frameId = 0;
@@ -102,6 +102,9 @@ window.helloFriend = () => {
 
 (() => {
   const audio = document.querySelector("#soundtrack");
+  const playlist = document.querySelector("#playlist");
+  const tracks = [...playlist.querySelectorAll('input[name="track"]')];
+  const count = playlist.querySelector(".player-count");
   const toggle = document.querySelector("#player-toggle");
   const stop = document.querySelector("#player-stop");
   const seek = document.querySelector("#player-seek");
@@ -113,6 +116,8 @@ window.helloFriend = () => {
     status.textContent = "This browser can’t play WebM audio.";
     return;
   }
+
+  let track;
 
   function formatTime(seconds) {
     const wholeSeconds = Math.floor(seconds);
@@ -148,24 +153,45 @@ window.helloFriend = () => {
   });
   audio.addEventListener("error", () => {
     seek.disabled = true;
-    status.textContent = "Majula could not load. Press Play to retry.";
+    status.textContent = "Track could not load. Press Play to retry.";
     updateControls();
   });
 
-  toggle.addEventListener("click", async () => {
-    if (!audio.paused && !audio.ended) {
-      audio.pause();
-      return;
-    }
-
+  async function playTrack() {
     status.textContent = "";
-    if (!audio.hasAttribute("src") || audio.error) audio.src = audio.dataset.src;
+    if (!audio.hasAttribute("src") || audio.error) audio.src = track.value;
     try {
       await audio.play();
     } catch (error) {
       if (error.name === "AbortError" || audio.error) return;
       status.textContent = "Press Play to try again.";
     }
+  }
+
+  function selectTrack() {
+    const playing = !audio.paused && !audio.ended && !audio.error;
+    track = tracks.find((input) => input.checked);
+    const title = track.labels[0].querySelector("strong").textContent;
+    const number = String(tracks.indexOf(track) + 1).padStart(2, "0");
+    count.textContent = `Track ${number} of ${String(tracks.length).padStart(2, "0")}`;
+
+    // Release the previous file without fetching the new one while paused.
+    if (audio.hasAttribute("src")) {
+      audio.removeAttribute("src");
+      audio.load();
+    }
+    status.textContent = "";
+    duration.textContent = formatTime(Number(track.dataset.duration));
+    seek.disabled = true;
+    seek.setAttribute("aria-label", `Seek within ${title}`);
+    updateControls();
+    if (playing) playTrack();
+  }
+
+  playlist.addEventListener("change", selectTrack);
+  toggle.addEventListener("click", () => {
+    if (audio.paused || audio.ended || audio.error) playTrack();
+    else audio.pause();
   });
   stop.addEventListener("click", () => {
     audio.pause();
@@ -176,6 +202,8 @@ window.helloFriend = () => {
     audio.currentTime = Number(seek.value);
     updatePosition();
   });
+  selectTrack();
+  playlist.disabled = false;
   toggle.disabled = false;
 })();
 
