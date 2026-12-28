@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Leave a note in Sebastian Quinones’s guestbook.">
+  <meta name="theme-color" content="#10082a">
+  <title>Guestbook | Sebastian Quinones</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-ruiner.png">
+  <link rel="stylesheet" href="styles.css?v=c39c4e4c3a">
+  <link rel="stylesheet" href="guestbook.css">
+  <script src="guestbook.js?v=f72357c116" defer></script>
+</head>
+<body>
+  <main class="site-shell guestbook-page">
+    <section class="window" aria-labelledby="guestbook-heading">
+      <div class="window-bar purple-bar grid-bar">
+        <span class="window-title">guestbook.html</span>
+        <a class="top-link" href="index.html">Home</a>
+      </div>
+      <div class="window-body">
+        <div class="guestbook-heading">
+          <span class="guestbook-book" aria-hidden="true"></span>
+          <h1 id="guestbook-heading">Guestbook</h1>
+        </div>
+
+        <p id="guestbook-local-preview" hidden>
+          <a href="http://127.0.0.1:8787/guestbook">Open the interactive local guestbook</a>
+          to read and sign.
+        </p>
+        <form id="guestbook-form" method="post"
+          data-endpoint="https://neon-save-point-hits.sebastianq1290.workers.dev/api/guestbook">
+          <fieldset disabled aria-describedby="guestbook-moderation">
+            <legend>Sign the guestbook</legend>
+            <label for="guestbook-name">Nickname <small>(optional)</small></label>
+            <input id="guestbook-name" name="name" type="text" maxlength="40" placeholder="Anonymous">
+            <label for="guestbook-message">Message <small>(600 characters max.)</small></label>
+            <textarea id="guestbook-message" name="message" rows="5" maxlength="600" required></textarea>
+            <button class="desktop-button" type="submit">Sign guestbook</button>
+            <p id="guestbook-moderation">Your nickname and message appear after approval.</p>
+          </fieldset>
+          <p class="guestbook-status" id="guestbook-submit-status" role="status"></p>
+          <noscript><p>Enable JavaScript to read or sign the guestbook.</p></noscript>
+        </form>
+      </div>
+    </section>
+
+    <section class="window" id="guestbook-signatures" aria-labelledby="guestbook-entries-heading">
+      <div class="window-bar green-bar checker-bar">
+        <h2 class="window-title" id="guestbook-entries-heading">Signatures</h2>
+      </div>
+      <div class="window-body">
+        <p class="guestbook-status" id="guestbook-read-status" role="status"></p>
+        <ol id="guestbook-entries" class="guestbook-entries" aria-labelledby="guestbook-entries-heading"></ol>
+        <button class="desktop-button" id="guestbook-older" type="button" hidden>Load older signatures</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

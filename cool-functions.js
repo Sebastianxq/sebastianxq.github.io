@@ -7,6 +7,11 @@ window.helloFriend = () => {
   return bytes.reduce((text, byte, i) => String.fromCharCode(byte ^ ((93 + 29 * i) & 255)) + text, "");
 };
 
+const olderNotebookEntries = document.querySelector("#notebook-older");
+if (olderNotebookEntries) {
+  olderNotebookEntries.prepend(...document.querySelectorAll("#notebook-recent > li:nth-child(n + 4)"));
+}
+
 (() => {
   const counter = document.querySelector("#visitor-counter");
   const endpoint = counter.dataset.endpoint;

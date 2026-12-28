@@ -1,0 +1,117 @@
+.guestbook-page {
+  display: grid;
+  gap: 1rem;
+  width: min(38rem, calc(100% - 1.5rem));
+}
+
+.guestbook-heading {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  margin: 0 0 .7rem;
+}
+
+.guestbook-heading h1 {
+  margin: 0;
+  font: 700 1.7rem/1.1 "Courier New", Courier, monospace;
+}
+
+.guestbook-page .window-title {
+  margin: 0;
+  font: inherit;
+}
+
+.guestbook-page fieldset {
+  display: grid;
+  gap: .35rem;
+  min-width: 0;
+  margin: 0;
+  padding: .6rem;
+  border: 1px solid #796998;
+}
+
+.guestbook-page legend,
+.guestbook-page label {
+  font: 700 .84rem/1.4 "Courier New", Courier, monospace;
+}
+
+.guestbook-page label small {
+  color: var(--muted);
+  font-size: .72rem;
+  font-weight: 400;
+}
+
+.guestbook-page input,
+.guestbook-page textarea {
+  width: 100%;
+  min-width: 0;
+  margin: 0 0 .35rem;
+  padding: .45rem .55rem;
+  border: 2px inset #b6a9c9;
+  background: #f1ebfa;
+  color: #1a1422;
+  font: inherit;
+}
+
+.guestbook-page textarea {
+  resize: vertical;
+}
+
+.guestbook-page :is(input, textarea, button):focus-visible {
+  outline: 2px solid var(--yellow);
+  outline-offset: 2px;
+}
+
+.guestbook-page .desktop-button {
+  justify-self: start;
+}
+
+#guestbook-moderation,
+.guestbook-status {
+  margin: .25rem 0 0;
+  color: var(--muted);
+  font-size: .78rem;
+}
+
+.guestbook-status:empty {
+  margin: 0;
+}
+
+.guestbook-entries {
+  display: grid;
+  gap: .55rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.guestbook-entries li {
+  border: 1px solid #74638d;
+  background: #100e22;
+  overflow-wrap: anywhere;
+}
+
+.guestbook-entries header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .1rem .65rem;
+  padding: .25rem .55rem;
+  border-bottom: 1px solid #74638d;
+  background: #27203f;
+  font: .82rem/1.4 "Courier New", Courier, monospace;
+}
+
+.guestbook-entries time {
+  color: var(--muted);
+}
+
+.guestbook-entries p {
+  margin: 0;
+  padding: .45rem .55rem;
+  white-space: pre-wrap;
+}
+
+#guestbook-older {
+  margin-top: .65rem;
+}
